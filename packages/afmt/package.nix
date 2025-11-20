@@ -15,5 +15,5 @@ crystal.buildCrystalPackage {
   format = "shards";
   crystalBinaries.afmt.src = "src/afmt.cr";
   fmt_bin = "${coreutils}/bin/fmt";
-  propagatedBuildInputs = [coreutils];
+  propagatedBuildInputs = [ coreutils ];
 }

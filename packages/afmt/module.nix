@@ -1,13 +1,21 @@
-self: {
+self:
+{
   lib,
   pkgs,
   config,
   ...
-}: let
-  inherit (self.packages.${pkgs.system}) afmt;
-  inherit (lib) mkIf mkEnableOption mkOption types;
+}:
+let
+  inherit (lib)
+    mkIf
+    mkEnableOption
+    mkOption
+    types
+    ;
   cfg = config.programs.afmt;
-in {
+  afmt = pkgs.callPackage ./package.nix { };
+in
+{
   options.programs.afmt = {
     enable = mkEnableOption "Whether to enable afmt.";
     cmt = mkOption {
@@ -22,25 +30,36 @@ in {
           widths = mkOption {
             description = "The widths to generate extra comment commands for.";
             type = types.listOf types.int;
-            default = [72 80 100 120];
+            default = [
+              72
+              80
+              100
+              120
+            ];
           };
         };
       };
 
       default = {
         name = "cmt";
-        widths = [80 100 120];
+        widths = [
+          80
+          100
+          120
+        ];
       };
     };
   };
-  config = let
-    cmtScripts = self.lib.generators.cmtPackages {
-      inherit pkgs;
-      inherit (cfg.cmt) name widths;
-    };
-    cmtScripts' = lib.optionals cfg.cmt.enable cmtScripts;
-  in
+  config =
+    let
+      cmtScripts = self.lib.generators.cmtPackages {
+        inherit pkgs;
+        inherit (cfg.cmt) name widths;
+        afmt = "${afmt}/bin/afmt";
+      };
+      cmtScripts' = lib.optionals cfg.cmt.enable cmtScripts;
+    in
     mkIf cfg.enable {
-      home.packages = [afmt] ++ cmtScripts';
+      home.packages = [ afmt ] ++ cmtScripts';
     };
 }

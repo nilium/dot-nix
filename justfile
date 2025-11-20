@@ -59,6 +59,10 @@ update input:
 # Update nixpkgs.
 update-packages: (update 'nixpkgs')
 
+# Return why the home configuration depends on a package.
+why package host=default-host user=default-user:
+	nix why-depends --derivation --all '.#homeConfigurations.{{ default-user }}@{{ default-host }}.activationPackage' {{ quote(package) }}
+
 # Run home-manager with the given arguments.
 home-manager *args:
 	{{home-manager}} {{args}}

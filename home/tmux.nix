@@ -1,14 +1,15 @@
-options @ {pkgs, ...}: let
-  defaultLinuxCopy = let
-    xsel = "${pkgs.xsel}/bin/xsel";
-  in "${xsel} -i -c && ${xsel} -o -c | ${xsel} -i -p";
+options@{ pkgs, ... }:
+let
+  defaultLinuxCopy =
+    let
+      xsel = "${pkgs.xsel}/bin/xsel";
+    in
+    "${xsel} -i -c && ${xsel} -o -c | ${xsel} -i -p";
   defaultMacCopy = "pbcopy"; # System copy.
-  defaultCopy =
-    if pkgs.stdenv.isDarwin
-    then defaultMacCopy
-    else defaultLinuxCopy;
+  defaultCopy = if pkgs.stdenv.isDarwin then defaultMacCopy else defaultLinuxCopy;
   copyCommand = options.copyCommand or defaultCopy;
-in {
+in
+{
   programs.tmux = {
     enable = true;
 
@@ -26,6 +27,8 @@ in {
 
     extraConfig = ''
       set-option -g terminal-overrides ',xterm-256color:Tc,screen-256color:Tc'
+      set -s extended-keys on
+      set -g extended-keys-format csi-u
 
       set -g renumber-windows on
       set -g escape-time 0

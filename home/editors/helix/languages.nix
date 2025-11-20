@@ -1,11 +1,12 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   inherit (pkgs) lib;
 
   uiua-tree-sitter = {
     owner = "shnarazk";
     repo = "tree-sitter-uiua";
-    rev = "868b3d672d5622add493437eb7f2ee6956f14ccf";
-    hash = "sha256-bu4LmmvZDS9xswWZNMRdfgrWut6meHwqK20p0MFrBcU=";
+    rev = "0da15357bc1179b187018131dc20c2395e77ce71";
+    hash = "sha256-LzMKUE4cXQXFValabbkLO3rz0A/+3Sm1Fc/OH0Ag4qI=";
   };
 
   tabs = {
@@ -24,46 +25,73 @@
         name = "go";
         indent = tabs;
         text-width = 80;
+
+        language-servers = [
+          "gopls"
+        ];
       }
       {
         name = "gomod";
         indent = tabs;
+
+        language-servers = [
+          "gopls"
+        ];
       }
       {
         name = "gowork";
         indent = tabs;
+
+        language-servers = [
+          "gopls"
+        ];
       }
       {
         name = "git-commit";
         comment-token = ";";
         indent = spaces 4;
-      }
-      {
-        name = "git-rebase";
-        comment-token = ";";
-        indent = spaces 4;
+        language-servers = [
+        ];
       }
       {
         name = "python";
         auto-format = true;
+        language-servers = [
+          "ty"
+          "ruff"
+          "jedi"
+          "pylsp"
+        ];
       }
       {
         name = "nix";
-        formatter.command = "${pkgs.alejandra}/bin/alejandra";
+        formatter.command = "${pkgs.nixfmt-rfc-style}/bin/nixfmt";
+        language-servers = [
+          "nil"
+        ];
         auto-format = true;
+      }
+      {
+        name = "rust";
+        language-servers = [
+          "rust-analyzer"
+        ];
       }
       {
         name = "uiua";
         scope = "source.uiua";
-        file-types = ["ua"];
-        shebangs = ["uiua"];
+        file-types = [ "ua" ];
+        shebangs = [ "uiua" ];
         injection-regex = "uiua";
         formatter = {
           command = "uiua";
-          args = ["fmt" "--io"];
+          args = [
+            "fmt"
+            "--io"
+          ];
         };
         auto-format = true;
-        language-servers = ["uiua"];
+        language-servers = [ "uiua" ];
         comment-tokens = "#";
         indent = spaces 4;
       }
@@ -81,7 +109,18 @@
 
     language-server.uiua = {
       command = "uiua";
-      args = ["lsp"];
+      args = [ "lsp" ];
+    };
+
+    language-server.rust-analyzer.config = {
+      files.exclude = [
+        ".direnv"
+        ".jj"
+        ".git"
+        "_temp"
+        ".temp"
+        "_misc"
+      ];
     };
 
     language-server.gopls.config = {
@@ -96,7 +135,9 @@
       };
     };
   };
-in {
+in
+{
   programs.helix.languages = languages;
-  xdg.configFile."helix/runtime/queries/uiua".source = "${pkgs.fetchFromGitHub uiua-tree-sitter}/queries";
+  xdg.configFile."helix/runtime/queries/uiua".source =
+    "${pkgs.fetchFromGitHub uiua-tree-sitter}/queries";
 }

@@ -4,14 +4,15 @@
   ...
 }:
 lib'.mkFlake' {
-  perSystem = {
-    pkgs',
-    self',
-    ...
-  }: {
-    devShells.default = pkgs'.mkShell {
-      buildInputs =
-        [
+  perSystem =
+    {
+      pkgs',
+      self',
+      ...
+    }:
+    {
+      devShells.default = pkgs'.mkShell {
+        buildInputs = [
           pkgs'.alejandra
           pkgs'.jq
           pkgs'.just
@@ -19,9 +20,9 @@ lib'.mkFlake' {
           pkgs'.git
           pkgs'.helix
           pkgs'.ripgrep
-          self'.packages.afmt
+          # self'.packages.afmt
         ]
-        ++ self.lib.generators.cmtPackages {pkgs = pkgs';};
+        ++ self.lib.generators.cmtPackages { pkgs = pkgs'; };
+      };
     };
-  };
 }

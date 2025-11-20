@@ -8,6 +8,6 @@ targets:
   ncrandr:
     main: src/ncrandr.cr
 
-crystal: 1.9.2
+crystal: 1.18.2
 
 license: 0BSD

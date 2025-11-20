@@ -1,7 +1,7 @@
 {
   lib,
   crystal,
-  xorg,
+  xrandr,
 }:
 crystal.buildCrystalPackage {
   pname = "ncrandr";
@@ -13,6 +13,6 @@ crystal.buildCrystalPackage {
   ];
   format = "shards";
   crystalBinaries.ncrandr.src = "src/ncrandr.cr";
-  xrandr_bin = "${xorg.xrandr}/bin/xrandr";
-  propagatedBuildInputs = [xorg.xrandr];
+  xrandr_bin = "${xrandr}/bin/xrandr";
+  propagatedBuildInputs = [ xrandr ];
 }

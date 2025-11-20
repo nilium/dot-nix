@@ -26,9 +26,9 @@ lib'.merge' [
       clipit = import ./clipit.nix;
       fish = import ./fish.nix;
       fmt = import ./fmt.nix;
-      git = import ./git.nix;
+      git = import ./git;
       git-tools = import ./git-tools;
-      hlwm = args @ {pkgs, ...}: import ./hlwm self args;
+      hlwm = args@{ pkgs, ... }: import ./hlwm self args;
       kitty = import ./kitty.nix;
       nushell = import ./nushell.nix;
       pbcopy = import ./pbcopy.nix;
